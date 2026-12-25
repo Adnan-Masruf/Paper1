@@ -20,7 +20,24 @@ Everything you normally change is at the top of **`main.py`**:
 |---|---|
 | 1. DATA SOURCE | output sub-folders (your own folders come from `paths_local.py`) |
 | 2. CASES | `SX_LIST`, `LE_LIST` |
-| 3. WHAT TO RUN | `RUN_DECOUPLING`, `RUN_PENETRATION`, `RUN_DP_OVER_LP`, `RUN_RHO_PROFILES` |
+| 3. WHAT TO RUN | one `RUN_...` switch per analysis (table below), and `REPLOT_FROM_CSV` |
+
+### What to run (section 3 of `main.py`)
+
+| Switch | What it does | Output folder |
+|---|---|---|
+| `RUN_DECOUPLING` | sigma_v, -u'v' and rho_v profiles and the decoupling summary | `Sigma_v_decoupling/` |
+| `RUN_PENETRATION` | turbulence-penetration depth d_p (slow: eddy labelling) | `Penetration_depth/` |
+| `RUN_DP_OVER_LP` | d_p / l_p against lambda_p | `Penetration_depth/` |
+| `RUN_RHO_PROFILES` | rho_v of footprint / between columns, and of all columns | `Penetration_depth/` |
+| `RUN_DELTA_S0` | sweep - ejection stress fraction Delta S0 from third-order moments | `Delta_S0/` |
+| `RUN_SPECTRA` | raw vs filtered x-spectra at a few heights (check of the penetration filter) | `Penetration_depth/Spectra/` |
+| `RUN_PERCOLATION` | percolation diagram N/N_max and A_largest/A_total against H (choice of H = 1.6) | `Penetration_depth/Percolation/` |
+| `RUN_H_SENSITIVITY` | V_r/V_r,tip profiles and d_p for every H in `H_SWEEP` (1.2, 1.6, 2.0) | `Penetration_depth/H_sensitivity/` |
+| `RUN_EDDY_PANELS` | six-panel eddy maps (snapshot and average), Sx 6.6/10/20 x le 1.94/3.88 | `Penetration_depth/Eddy_panels/` |
+| `REPLOT_FROM_CSV` | `True`: only redraw the figures of the switches that are on, from the csv files of an earlier run (fast, the .nc data are not read; the six-panel eddy maps come from their saved .npz, the per-case `eddies_<case>.png` maps are not redrawn) | same folders |
+
+All folders are below `OUTPUT_ROOT` from `paths_local.py`.
 
 Method settings (window length `N_STEPS`, thresholds `H_THRESHOLD`, `VR_RATIO`, filter, ...) are in **`config.py`**. The FONT RULE section at the end of `config.py` sets the font family, sizes, boldness and tick marks of every figure, and the TITLES AND AXIS LABELS section switches figure titles, subplot titles and common x / y labels on or off.
 
@@ -52,8 +69,8 @@ reports/                   csv files and printed tables of each analysis
 plotting/                  figures of each analysis
 ```
 
-The order in `main.py` is decoupling -> penetration -> d_p/l_p and rho_v.  The last step reuses the results of the first
-two when they ran in the same call (no second pass over the data); otherwise it reads `penetration_depth_summary.csv`
+The order in `main.py` is decoupling -> penetration -> d_p/l_p and rho_v -> Delta S0 -> spectra -> percolation -> H sensitivity
+-> eddy panels.  d_p/l_p and rho_v reuse the results of the first two when they ran in the same call (no second pass over the data); otherwise it reads `penetration_depth_summary.csv`
 (`DP_SOURCE` in `config.py`) and recomputes the rho_v profiles.
 
 ## Outputs
@@ -67,6 +84,20 @@ two when they ran in the same call (no second pass over the data); otherwise it 
 
 **d_p / l_p and rho_v** (`DP_RHO_DIR`): `dp_over_lp_vs_lambda_p.png`, `dp_over_lp_summary.csv`,
 `rho_v_profiles_footprint_between.png`, `rho_v_profiles.csv`, `rho_v_profiles_all_columns.png/.csv`.
+
+**Delta S0** (`DELTA_S0_DIR`): `delta_s0_profiles_<sector>.png` and/or `delta_s_tip_profiles_<sector>.png`
+(chosen by `DELTA_S0_PLOTS` in `config.py`), `delta_s0_profiles_<case>.csv`, `delta_s0_summary.csv`.
+
+**Spectra** (`SPECTRA_DIR`): `spectra_<case>.png` (rows u, v; one column per height; raw = line, filtered = shaded),
+`spectra_<case>.csv`.
+
+**Percolation** (`PERCOLATION_DIR`): `percolation_diagram.png`, `percolation_<case>.csv`.
+
+**H sensitivity** (`H_SENSITIVITY_DIR`): `h_sensitivity_profiles_<sector>.png`, `h_sensitivity_dp_<sector>.png`,
+`h_sensitivity_profiles_<case>.csv`, `h_sensitivity_dp.csv`.
+
+**Eddy panels** (`EDDY_PANELS_DIR`): `eddy_panels_snapshot.png`, `eddy_panels_average.png`, `eddy_panels_<case>.npz`
+(the cropped fields, used by `REPLOT_FROM_CSV`).
 
 ## Adding another script
 
