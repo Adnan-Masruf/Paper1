@@ -56,8 +56,8 @@ CASE_PAIRS = [
 # 3. WHAT TO RUN  (run in this order; comment a line out to skip it)
 # =============================================================================
 ANALYSES = [
-    displacement,        # Jackson displacement height d: d/h, (d-le)/h and d_rel against lambda_p
-    shear_length,        # shear length L_s = U/(dU/dy) at the inflection point: L_s/h and L_s/l_p
+    # displacement,        # Jackson displacement height d: d/h, (d-le)/h and d_rel against lambda_p
+    # shear_length,        # shear length L_s = U/(dU/dy) at the inflection point: L_s/h and L_s/l_p
     log_law,               # y0 from the log law in the ISL: Phi check, y0 against lambda_p, u/u* profiles
 ]
 
