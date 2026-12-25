@@ -25,14 +25,20 @@ import config as cfg
 from core import cases
 
 # =============================================================================
-# 1. DATA SOURCE
+# 1. DATA SOURCE  (your folders are in paths_local.py, which is not pushed to GitHub; the sub-folders are set here)
 # =============================================================================
-cfg.CASE_DIR = "/home/adnan/RESEARCH/instanteneous_data/Perpendicular_Case/XY_PLANE"
-cfg.FILE_NAME = "XY_prime.nc"
-cfg.AVG_DIR = "/home/adnan/RESEARCH/time_averaged_data/Perpendicular_Case/Non-Heated_Cases"
-cfg.D_CSV = "/home/adnan/RESEARCH/Fall_26/APS/displacement_height_log_profile/y0_fit_summary.csv"   # None to skip
+try:
+    import paths_local
+except ImportError:
+    sys.exit("paths_local.py not found.  Copy paths_example.py to paths_local.py and write your data and output "
+             "folders in it:\n    cp paths_example.py paths_local.py")
 
-OUTPUT_ROOT = "/home/adnan/RESEARCH/Fall_26/FINAL_PLOTS_PAPER1"
+cfg.CASE_DIR = paths_local.CASE_DIR
+cfg.FILE_NAME = "XY_prime.nc"
+cfg.AVG_DIR = paths_local.AVG_DIR
+cfg.D_CSV = paths_local.D_CSV
+
+OUTPUT_ROOT = paths_local.OUTPUT_ROOT
 cfg.DECOUPLING_DIR = os.path.join(OUTPUT_ROOT, "Sigma_v_decoupling")
 cfg.PENETRATION_DIR = os.path.join(OUTPUT_ROOT, "Penetration_depth")
 cfg.DP_RHO_DIR = os.path.join(OUTPUT_ROOT, "Penetration_depth")
@@ -51,17 +57,17 @@ LE_LIST = (1.94, 2.91, 3.88)         # any of 1.94, 2.91, 3.88
 # =============================================================================
 # 3. WHAT TO RUN
 # =============================================================================
-RUN_DECOUPLING = False                 # sigma_v, -u'v', rho_v profiles and decoupling summary
-RUN_PENETRATION = True                # turbulence-penetration depth d_p (slow: eddy labelling)
-RUN_DP_OVER_LP = True               # d_p / l_p against lambda_p
-RUN_RHO_PROFILES =False                # rho_v of footprint / between columns, and of all columns
-RUN_DELTA_S0 = False                # sweep - ejection stress fraction Delta S0 from third-order moments (plot height: config.py)
-RUN_SPECTRA =False                   # raw vs filtered x-spectra at a few heights (check of the penetration filter)
-RUN_PERCOLATION =False                 # percolation diagram: N/N_max and A_largest/A_total against H (choice of H = 1.6)
-RUN_H_SENSITIVITY = True                # V_r/V_r,tip profiles and d_p for every H in H_SWEEP (1.2, 1.6, 2.0)
-RUN_EDDY_PANELS = False               # six-panel eddy maps (snapshot and average), Sx 6.6/10/20 x le 1.94/3.88
+RUN_DECOUPLING = True                # sigma_v, -u'v', rho_v profiles and decoupling summary
+RUN_PENETRATION = True               # turbulence-penetration depth d_p (slow: eddy labelling)
+RUN_DP_OVER_LP = True                # d_p / l_p against lambda_p
+RUN_RHO_PROFILES = True              # rho_v of footprint / between columns, and of all columns
+RUN_DELTA_S0 = True                  # sweep - ejection stress fraction Delta S0 from third-order moments (plot height: config.py)
+RUN_SPECTRA = True                   # raw vs filtered x-spectra at a few heights (check of the penetration filter)
+RUN_PERCOLATION = True               # percolation diagram: N/N_max and A_largest/A_total against H (choice of H = 1.6)
+RUN_H_SENSITIVITY = True             # V_r/V_r,tip profiles and d_p for every H in H_SWEEP (1.2, 1.6, 2.0)
+RUN_EDDY_PANELS = True               # six-panel eddy maps (snapshot and average), Sx 6.6/10/20 x le 1.94/3.88
 
-REPLOT_FROM_CSV = True             # True: only redraw the figures of the switches above from the csv files of an earlier
+REPLOT_FROM_CSV = False              # True: only redraw the figures of the switches above from the csv files of an earlier
                                      # run (fast, the .nc data are not read; eddy maps are not redrawn)
 
 

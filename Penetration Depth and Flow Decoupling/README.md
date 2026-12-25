@@ -7,14 +7,18 @@ x-y planes of LES (`XY_prime.nc`, dims `time, y, x`; **y is vertical**, so the v
 
 ```bash
 pip install -r requirements.txt
+cp paths_example.py paths_local.py     # once: then write your own data and output folders in paths_local.py
 python main.py
 ```
+
+Your folders (`CASE_DIR`, `AVG_DIR`, `D_CSV`, `OUTPUT_ROOT`) live in **`paths_local.py`**, which is in `.gitignore`, so they
+stay on your computer and are never pushed to GitHub. `paths_example.py` is the template that is pushed.
 
 Everything you normally change is at the top of **`main.py`**:
 
 | Section | What |
 |---|---|
-| 1. DATA SOURCE | `CASE_DIR`, `AVG_DIR`, `D_CSV`, output folders |
+| 1. DATA SOURCE | output sub-folders (your own folders come from `paths_local.py`) |
 | 2. CASES | `SX_LIST`, `LE_LIST` |
 | 3. WHAT TO RUN | `RUN_DECOUPLING`, `RUN_PENETRATION`, `RUN_DP_OVER_LP`, `RUN_RHO_PROFILES` |
 
@@ -27,6 +31,7 @@ every output folder, so each figure can be traced back to the exact code and set
 
 ```
 main.py                    entry point: data source, cases, run switches
+paths_example.py           template for paths_local.py (your folders, not in git)
 config.py                  method settings
 core/                      shared building blocks
     cases.py               case list, h, le', u*, number of panels, lambda_p
